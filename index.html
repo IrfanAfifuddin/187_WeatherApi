@@ -57,6 +57,10 @@
                     $("#lon").text(data.location.lon);
                     $("#lat").text(data.location.lat);
                 },
+                error: function (err) {
+                    console.log(err);
+                    alert("Lokasi tidak ditemukan atau terjadi kesalahan!");
+                }
             });
         });
     </script>
