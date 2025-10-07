@@ -1,41 +1,35 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Info Cuaca</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
 </head>
 
 <body>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"
-        integrity="sha512-v2CJ7UaYy4JwqLDIrZUI/4hqeoQieOmAZNXBeQyjo21dadnwR+8ZaIJVT8EE2iyI61OV8e6M8PP2/4hpQINQ/g=="
-        crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <div class="container">
+        <div class="lokasi-bar">
+            <h2>Lokasi</h2>
+            <input type="text" id="lokasiInput" placeholder="Masukkan nama kota">
+            <button id="btnGet">Get</button>
+        </div>
 
-    Cuaca : <p id="lokasi"></p>
-    <hr>
-    <div id="tampilan"></div>
+        <div class="result">
+            <div class="section-title">Cuaca</div><br>
+            <label>Suhu Celcius:</label> <span id="temp_c">-</span> °C<br>
+            <label>Suhu Fahrenheit:</label> <span id="temp_f">-</span> °F<br>
+            <label>Kelembapan:</label> <span id="humidity">-</span> %<br>
 
-    <script>
-        const urlapi = "http://api.weatherapi.com/v1/current.json?key=85d34d5c49e64bf783f65535250710&q=Yogyakarta&aqi=no";
-        $.ajax({
-            url: urlapi,
-            method: "GET",
-            success: function (data) {
-                console.log(data);
-                const v = document.getElementById("tampilan");
-                const l = document.getElementById("lokasi");
-                let suhu = data.current.temp_c;
-                let lokasi = data.location.name;
-                v.innerHTML = suhu;
-                l.innerHTML = lokasi;
-            },
-            fail: function (error) {
-                console.log(error);
-            },
-        })
-    </script>
-
+            <div class="section-title">Lokasi</div><br>
+            <label>Negara:</label> <span id="country">-</span><br>
+            <label>Provinsi:</label> <span id="region">-</span><br>
+            <label>Kecamatan:</label> <span id="city">-</span><br>
+            <label>Longitude:</label> <span id="lon">-</span><br>
+            <label>Latitude:</label> <span id="lat">-</span><br>
+        </div>
+    </div>
 </body>
 
 </html>
