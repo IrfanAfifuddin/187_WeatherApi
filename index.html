@@ -30,6 +30,16 @@
             <label>Latitude:</label> <span id="lat">-</span><br>
         </div>
     </div>
+
+    <script>
+        $("#btnGet").click(function () {
+            const lokasi = $("#lokasiInput").val().trim();
+            if (!lokasi) {
+                alert("Masukkan nama kota terlebih dahulu!");
+                return;
+            }
+        });
+    </script>
 </body>
 
 </html>
