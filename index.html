@@ -38,6 +38,26 @@
                 alert("Masukkan nama kota terlebih dahulu!");
                 return;
             }
+
+            const urlapi = "https://api.weatherapi.com/v1/current.json?key=85d34d5c49e64bf783f65535250710&q=${lokasi}&aqi=no";
+
+            $.ajax({
+                url: urlapi,
+                method: "GET",
+                success: function (data) {
+                    console.log(data);
+
+                    $("#temp_c").text(data.current.temp_c);
+                    $("#temp_f").text(data.current.temp_f);
+                    $("#humidity").text(data.current.humidity);
+
+                    $("#country").text(data.location.country);
+                    $("#region").text(data.location.region);
+                    $("#city").text(data.location.name);
+                    $("#lon").text(data.location.lon);
+                    $("#lat").text(data.location.lat);
+                },
+            });
         });
     </script>
 </body>
